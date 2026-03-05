@@ -7,6 +7,7 @@ import { Alert, Pressable, StyleSheet, Text, TextInput } from 'react-native';
 
 export default function HomeScreen() {
   const [name, setName] = useState("");
+  const [count, setCount] = useState(0);
 
   const greetings = () => {
     if (name.trim() === "") {
@@ -42,10 +43,27 @@ export default function HomeScreen() {
           <Text style={styles.buttonText}>Submit</Text>
         </Pressable>
       </ThemedView>
+
+      <ThemedView style={styles.counterContainer}>
+        <Text style={styles.counterText}>Counter: {count}</Text>
+
+        <Pressable
+          style={[styles.button, styles.counterButton]}
+          onPress={() => setCount(count + 1)}
+        >
+          <Text style={styles.buttonText}>Increment</Text>
+        </Pressable>
+
+        <Pressable
+          style={[styles.button, styles.counterButton]}
+          onPress={() => setCount(count - 1)}
+        >
+          <Text style={styles.buttonText}>Decrement</Text>
+        </Pressable>
+      </ThemedView>
     </ParallaxScrollView>
   );
 }
-
 const styles = StyleSheet.create({
   titleContainer: {
     alignItems: 'center',
@@ -74,10 +92,24 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     borderRadius: 8,
     alignItems: 'center',
+    marginBottom: 10,
   },
   buttonText: {
     color: 'white',
     fontSize: 16,
     fontWeight: 'bold',
+  },
+  counterContainer: {
+    paddingHorizontal: 20,
+    marginVertical: 20,
+    alignItems: 'center',
+  },
+  counterText: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 10,
+  },
+  counterButton: {
+    width: '50%',
   },
 });
