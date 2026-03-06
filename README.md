@@ -16,7 +16,7 @@ The app lets the user enter their name, press a button, and get a personalized g
 ## Installation
 
 ```bash
-git clone https://github.com/Gtabs2004/cis228-hello-expo.git
+git clone https://github.com/ashli-ncl/cis228-hello-expo.git
 cd cis228-hello-expo
 
 Install dependencies
